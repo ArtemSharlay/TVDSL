@@ -1,0 +1,61 @@
+{
+    "node": "Module",
+    "declarations": [
+        {
+            "node": "FunctionDecl",
+            "name": "sum",
+            "parameters": [],
+            "returns": [
+                {
+                    "node": "VariableDecl",
+                    "name": "result",
+                    "varType": "int",
+                    "inferred": false,
+                    "row": 2,
+                    "col": 17
+                }
+            ],
+            "locals": [],
+            "requires": null,
+            "ensures": null,
+            "body": {
+                "node": "BlockStmt",
+                "body": [
+                    {
+                        "node": "AssignmentStmt",
+                        "target": "result",
+                        "value": {
+                            "node": "BinaryExpr",
+                            "operator": "+",
+                            "inferredType": "int",
+                            "left": {
+                                "node": "NumberExpr",
+                                "number": 2,
+                                "inferredType": "int",
+                                "row": 4,
+                                "col": 22
+                            },
+                            "right": {
+                                "node": "NumberExpr",
+                                "number": 1,
+                                "inferredType": "int",
+                                "row": 4,
+                                "col": 26
+                            },
+                            "row": 4,
+                            "col": 24
+                        },
+                        "row": 4,
+                        "col": 13
+                    }
+                ],
+                "row": 3,
+                "col": 9
+            },
+            "row": 1,
+            "col": 3
+        }
+    ],
+    "row": 1,
+    "col": 1
+}

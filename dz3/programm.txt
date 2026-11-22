@@ -1,0 +1,5 @@
+  sum()
+        returns result: int
+        {
+            result = 2 + 1;
+        }
