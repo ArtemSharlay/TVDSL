@@ -1,0 +1,375 @@
+{
+  "instructions": [
+    {
+      "op": "label",
+      "dst": "func_constant_test",
+      "a": "",
+      "b": "",
+      "extra": ""
+    },
+    {
+      "op": "copy",
+      "dst": "q",
+      "a": "7",
+      "b": "",
+      "extra": ""
+    },
+    {
+      "op": "copy",
+      "dst": "r",
+      "a": "9",
+      "b": "",
+      "extra": ""
+    },
+    {
+      "op": "return",
+      "dst": "",
+      "a": "",
+      "b": "",
+      "extra": "q, r"
+    },
+    {
+      "op": "label",
+      "dst": "func_algebraic_test",
+      "a": "",
+      "b": "",
+      "extra": ""
+    },
+    {
+      "op": "param",
+      "dst": "a",
+      "a": "",
+      "b": "",
+      "extra": ""
+    },
+    {
+      "op": "param",
+      "dst": "b",
+      "a": "",
+      "b": "",
+      "extra": ""
+    },
+    {
+      "op": "copy",
+      "dst": "%t2",
+      "a": "a",
+      "b": "",
+      "extra": ""
+    },
+    {
+      "op": "copy",
+      "dst": "x",
+      "a": "%t2",
+      "b": "",
+      "extra": ""
+    },
+    {
+      "op": "copy",
+      "dst": "%t3",
+      "a": "b",
+      "b": "",
+      "extra": ""
+    },
+    {
+      "op": "copy",
+      "dst": "y",
+      "a": "%t3",
+      "b": "",
+      "extra": ""
+    },
+    {
+      "op": "copy",
+      "dst": "q",
+      "a": "x",
+      "b": "",
+      "extra": ""
+    },
+    {
+      "op": "copy",
+      "dst": "r",
+      "a": "y",
+      "b": "",
+      "extra": ""
+    },
+    {
+      "op": "return",
+      "dst": "",
+      "a": "",
+      "b": "",
+      "extra": "q, r"
+    },
+    {
+      "op": "label",
+      "dst": "func_cse_test",
+      "a": "",
+      "b": "",
+      "extra": ""
+    },
+    {
+      "op": "param",
+      "dst": "a",
+      "a": "",
+      "b": "",
+      "extra": ""
+    },
+    {
+      "op": "param",
+      "dst": "b",
+      "a": "",
+      "b": "",
+      "extra": ""
+    },
+    {
+      "op": "+",
+      "dst": "%t4",
+      "a": "a",
+      "b": "b",
+      "extra": ""
+    },
+    {
+      "op": "copy",
+      "dst": "x",
+      "a": "%t4",
+      "b": "",
+      "extra": ""
+    },
+    {
+      "op": "copy",
+      "dst": "%t5",
+      "a": "%t4",
+      "b": "",
+      "extra": ""
+    },
+    {
+      "op": "copy",
+      "dst": "y",
+      "a": "%t5",
+      "b": "",
+      "extra": ""
+    },
+    {
+      "op": "copy",
+      "dst": "q",
+      "a": "x",
+      "b": "",
+      "extra": ""
+    },
+    {
+      "op": "copy",
+      "dst": "r",
+      "a": "y",
+      "b": "",
+      "extra": ""
+    },
+    {
+      "op": "return",
+      "dst": "",
+      "a": "",
+      "b": "",
+      "extra": "q, r"
+    },
+    {
+      "op": "label",
+      "dst": "func_dce_test",
+      "a": "",
+      "b": "",
+      "extra": ""
+    },
+    {
+      "op": "param",
+      "dst": "a",
+      "a": "",
+      "b": "",
+      "extra": ""
+    },
+    {
+      "op": "param",
+      "dst": "b",
+      "a": "",
+      "b": "",
+      "extra": ""
+    },
+    {
+      "op": "+",
+      "dst": "%t9",
+      "a": "a",
+      "b": "10",
+      "extra": ""
+    },
+    {
+      "op": "copy",
+      "dst": "q",
+      "a": "%t9",
+      "b": "",
+      "extra": ""
+    },
+    {
+      "op": "+",
+      "dst": "%t10",
+      "a": "b",
+      "b": "20",
+      "extra": ""
+    },
+    {
+      "op": "copy",
+      "dst": "r",
+      "a": "%t10",
+      "b": "",
+      "extra": ""
+    },
+    {
+      "op": "return",
+      "dst": "",
+      "a": "",
+      "b": "",
+      "extra": "q, r"
+    },
+    {
+      "op": "label",
+      "dst": "func_calculate",
+      "a": "",
+      "b": "",
+      "extra": ""
+    },
+    {
+      "op": "copy",
+      "dst": "b",
+      "a": "20",
+      "b": "",
+      "extra": ""
+    },
+    {
+      "op": "copy",
+      "dst": "c",
+      "a": "30",
+      "b": "",
+      "extra": ""
+    },
+    {
+      "op": "copy",
+      "dst": "d",
+      "a": "40",
+      "b": "",
+      "extra": ""
+    },
+    {
+      "op": ">",
+      "dst": "%t11",
+      "a": "10",
+      "b": "0",
+      "extra": ""
+    },
+    {
+      "op": "br",
+      "dst": "L0",
+      "a": "%t11",
+      "b": "L1",
+      "extra": ""
+    },
+    {
+      "op": "label",
+      "dst": "L0",
+      "a": "",
+      "b": "",
+      "extra": ""
+    },
+    {
+      "op": "copy",
+      "dst": "a",
+      "a": "1",
+      "b": "",
+      "extra": ""
+    },
+    {
+      "op": "jmp",
+      "dst": "L2",
+      "a": "",
+      "b": "",
+      "extra": ""
+    },
+    {
+      "op": "label",
+      "dst": "L1",
+      "a": "",
+      "b": "",
+      "extra": ""
+    },
+    {
+      "op": "copy",
+      "dst": "a",
+      "a": "0",
+      "b": "",
+      "extra": ""
+    },
+    {
+      "op": "label",
+      "dst": "L2",
+      "a": "",
+      "b": "",
+      "extra": ""
+    },
+    {
+      "op": "+",
+      "dst": "%t12",
+      "a": "a",
+      "b": "b",
+      "extra": ""
+    },
+    {
+      "op": "+",
+      "dst": "%t13",
+      "a": "b",
+      "b": "c",
+      "extra": ""
+    },
+    {
+      "op": "*",
+      "dst": "%t14",
+      "a": "%t12",
+      "b": "%t13",
+      "extra": ""
+    },
+    {
+      "op": "+",
+      "dst": "%t15",
+      "a": "a",
+      "b": "c",
+      "extra": ""
+    },
+    {
+      "op": "+",
+      "dst": "%t16",
+      "a": "c",
+      "b": "d",
+      "extra": ""
+    },
+    {
+      "op": "*",
+      "dst": "%t17",
+      "a": "%t15",
+      "b": "%t16",
+      "extra": ""
+    },
+    {
+      "op": "+",
+      "dst": "%t18",
+      "a": "%t14",
+      "b": "%t17",
+      "extra": ""
+    },
+    {
+      "op": "copy",
+      "dst": "result",
+      "a": "%t18",
+      "b": "",
+      "extra": ""
+    },
+    {
+      "op": "return",
+      "dst": "",
+      "a": "",
+      "b": "",
+      "extra": "result"
+    }
+  ]
+}

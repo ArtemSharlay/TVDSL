@@ -1,0 +1,14 @@
+digraph CFG {
+    B0 [shape=box,label="B0\nfunc_constant_test:\n  q = copy 7\n  r = copy 9\n  return q, r"];
+    B1 [shape=box,label="B1\nfunc_algebraic_test:\n  param a\n  param b\n  %t2 = copy a\n  x = copy %t2\n  %t3 = copy b\n  y = copy %t3\n  q = copy x\n  r = copy y\n  return q, r"];
+    B2 [shape=box,label="B2\nfunc_cse_test:\n  param a\n  param b\n  %t4 = a + b\n  x = copy %t4\n  %t5 = copy %t4\n  y = copy %t5\n  q = copy x\n  r = copy y\n  return q, r"];
+    B3 [shape=box,label="B3\nfunc_dce_test:\n  param a\n  param b\n  %t9 = a + 10\n  q = copy %t9\n  %t10 = b + 20\n  r = copy %t10\n  return q, r"];
+    B4 [shape=box,label="B4\nfunc_calculate:\n  b = copy 20\n  c = copy 30\n  d = copy 40\n  %t11 = 10 > 0\n  br %t11, L0, L1"];
+    B4 -> B5;
+    B4 -> B6;
+    B5 [shape=box,label="B5\nL0:\n  a = copy 1\n  jmp L2"];
+    B5 -> B7;
+    B6 [shape=box,label="B6\nL1:\n  a = copy 0"];
+    B6 -> B7;
+    B7 [shape=box,label="B7\nL2:\n  %t12 = a + b\n  %t13 = b + c\n  %t14 = %t12 * %t13\n  %t15 = a + c\n  %t16 = c + d\n  %t17 = %t15 * %t16\n  %t18 = %t14 + %t17\n  result = copy %t18\n  return result"];
+}

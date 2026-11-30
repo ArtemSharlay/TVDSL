@@ -1,0 +1,65 @@
+func_constant_test:
+  x = copy 5
+  %t0 = x + 2
+  y = copy %t0
+  %t1 = 6 + 3
+  z = copy %t1
+  q = copy y
+  r = copy z
+  return q, r
+func_algebraic_test:
+  param a
+  param b
+  %t2 = a + 0
+  x = copy %t2
+  %t3 = b * 1
+  y = copy %t3
+  q = copy x
+  r = copy y
+  return q, r
+func_cse_test:
+  param a
+  param b
+  %t4 = a + b
+  x = copy %t4
+  %t5 = a + b
+  y = copy %t5
+  q = copy x
+  r = copy y
+  return q, r
+func_dce_test:
+  param a
+  param b
+  %t6 = a * b
+  unused1 = copy %t6
+  %t7 = a + b
+  unused2 = copy %t7
+  %t8 = a - b
+  unused3 = copy %t8
+  %t9 = a + 10
+  q = copy %t9
+  %t10 = b + 20
+  r = copy %t10
+  return q, r
+func_calculate:
+  a = copy 10
+  b = copy 20
+  c = copy 30
+  d = copy 40
+  %t11 = a > 0
+  br %t11, L0, L1
+L0:
+  a = copy 1
+  jmp L2
+L1:
+  a = copy 0
+L2:
+  %t12 = a + b
+  %t13 = b + c
+  %t14 = %t12 * %t13
+  %t15 = a + c
+  %t16 = c + d
+  %t17 = %t15 * %t16
+  %t18 = %t14 + %t17
+  result = copy %t18
+  return result

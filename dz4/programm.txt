@@ -1,0 +1,54 @@
+constant_test()
+  returns q: int, r: int
+{
+  x = 5;
+  y = x + 2;
+  z = 6 + 3;
+  q = y;
+  r = z;
+}
+
+algebraic_test(a: int, b: int)
+  returns q: int, r: int
+{
+  x = a + 0;
+  y = b * 1;
+  q = x;
+  r = y;
+}
+
+cse_test(a: int, b: int)
+  returns q: int, r: int
+{
+  x = a + b;
+  y = a + b;
+  q = x;
+  r = y;
+}
+
+dce_test(a: int, b: int)
+  returns q: int, r: int
+{
+  unused1 = a * b;
+  unused2 = a + b;
+  unused3 = a - b;
+
+  q = a + 10;
+  r = b + 20;
+}
+
+calculate() returns result:int {
+    a = 10;
+    b = 20;
+    c = 30;
+    d = 40;
+
+    if (a > 0){
+        a = 1;
+    }
+    else {
+        a = 0;
+    }
+
+    result = ((a + b) * (b + c)) + ((a + c) * (c + d));
+}
