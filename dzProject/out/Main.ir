@@ -1,0 +1,14 @@
+func_main:
+  param n
+  %t0 = n <= 1
+  br %t0, L0, L1
+L0:
+  result = copy 1
+  jmp L2
+L1:
+  %t1 = n - 1
+  %t2 = call main(%t1)
+  %t3 = n * %t2
+  result = copy %t3
+L2:
+  return result

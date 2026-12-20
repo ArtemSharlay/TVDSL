@@ -1,0 +1,7 @@
+   main(n:int) returns result:int {
+            if (n <= 1) {
+                result = 1;
+            } else {
+                result = n * main(n - 1);
+            }
+        }

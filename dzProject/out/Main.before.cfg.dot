@@ -1,0 +1,10 @@
+digraph CFG {
+    B0 [shape=box,label="B0\nfunc_main:\n  param n\n  %t0 = n <= 1\n  br %t0, L0, L1"];
+    B0 -> B1;
+    B0 -> B2;
+    B1 [shape=box,label="B1\nL0:\n  result = copy 1\n  jmp L2"];
+    B1 -> B3;
+    B2 [shape=box,label="B2\nL1:\n  %t1 = n - 1\n  %t2 = call main(%t1)\n  %t3 = n * %t2\n  result = copy %t3"];
+    B2 -> B3;
+    B3 [shape=box,label="B3\nL2:\n  return result"];
+}

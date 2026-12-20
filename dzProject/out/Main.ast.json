@@ -1,0 +1,145 @@
+{
+  "node": "Module",
+  "declarations": [
+    {
+      "node": "FunctionDecl",
+      "name": "main",
+      "parameters": [
+        {
+          "node": "VariableDecl",
+          "name": "n",
+          "varType": "int",
+          "inferred": false,
+          "row": 1,
+          "col": 9
+        }
+      ],
+      "returns": [
+        {
+          "node": "VariableDecl",
+          "name": "result",
+          "varType": "int",
+          "inferred": false,
+          "row": 1,
+          "col": 24
+        }
+      ],
+      "locals": [],
+      "requires": null,
+      "ensures": null,
+      "body": {
+        "node": "BlockStmt",
+        "body": [
+          {
+            "node": "IfStmt",
+            "condition": {
+              "node": "ComparisonPredicate",
+              "operator": "<=",
+              "left": {
+                "node": "VariableExpr",
+                "name": "n",
+                "inferredType": "int",
+                "row": 2,
+                "col": 17
+              },
+              "right": {
+                "node": "NumberExpr",
+                "number": 1,
+                "inferredType": "int",
+                "row": 2,
+                "col": 22
+              },
+              "row": 2,
+              "col": 19
+            },
+            "thenBranch": {
+              "node": "BlockStmt",
+              "body": [
+                {
+                  "node": "AssignmentStmt",
+                  "target": "result",
+                  "value": {
+                    "node": "NumberExpr",
+                    "number": 1,
+                    "inferredType": "int",
+                    "row": 3,
+                    "col": 26
+                  },
+                  "row": 3,
+                  "col": 17
+                }
+              ],
+              "row": 2,
+              "col": 25
+            },
+            "elseBranch": {
+              "node": "BlockStmt",
+              "body": [
+                {
+                  "node": "AssignmentStmt",
+                  "target": "result",
+                  "value": {
+                    "node": "BinaryExpr",
+                    "operator": "*",
+                    "inferredType": "int",
+                    "left": {
+                      "node": "VariableExpr",
+                      "name": "n",
+                      "inferredType": "int",
+                      "row": 5,
+                      "col": 26
+                    },
+                    "right": {
+                      "node": "FunctionCallExpr",
+                      "name": "main",
+                      "inferredType": "int",
+                      "args": [
+                        {
+                          "node": "BinaryExpr",
+                          "operator": "-",
+                          "inferredType": "int",
+                          "left": {
+                            "node": "VariableExpr",
+                            "name": "n",
+                            "inferredType": "int",
+                            "row": 5,
+                            "col": 35
+                          },
+                          "right": {
+                            "node": "NumberExpr",
+                            "number": 1,
+                            "inferredType": "int",
+                            "row": 5,
+                            "col": 39
+                          },
+                          "row": 5,
+                          "col": 37
+                        }
+                      ],
+                      "row": 5,
+                      "col": 30
+                    },
+                    "row": 5,
+                    "col": 28
+                  },
+                  "row": 5,
+                  "col": 17
+                }
+              ],
+              "row": 4,
+              "col": 20
+            },
+            "row": 2,
+            "col": 13
+          }
+        ],
+        "row": 1,
+        "col": 35
+      },
+      "row": 1,
+      "col": 4
+    }
+  ],
+  "row": 1,
+  "col": 1
+}
