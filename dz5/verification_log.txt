@@ -1,0 +1,216 @@
+Generating Promela verifier...
+ltl p_mutex: [] (! ((cs0) && (cs1)))
+ltl p0_flag: [] ((! (cs0)) || (flag0))
+ltl p1_flag: [] ((! (cs1)) || (flag1))
+ltl p0_response: [] ((! (want0)) || (<> (cs0)))
+ltl p1_response: [] ((! (want1)) || (<> (cs1)))
+  the model contains 5 never claims: p1_response, p0_response, p1_flag, p0_flag, p_mutex
+  only one claim is used in a verification run
+  choose which one with ./pan -a -N name (defaults to -N p_mutex)
+  or use e.g.: spin -search -ltl p_mutex peterson.pml
+Compiling verifier...
+
+========================================
+===== p_mutex =====
+========================================
+pan: ltl formula p_mutex
+
+(Spin Version 6.5.2 -- 6 December 2019)
+	+ Partial Order Reduction
+
+Full statespace search for:
+	never claim         	+ (p_mutex)
+	assertion violations	+ (if within scope of claim)
+	acceptance   cycles 	+ (fairness enabled)
+	invalid end states	- (disabled by never claim)
+
+State-vector 36 byte, depth reached 93, errors: 0
+       82 states, stored
+       63 states, matched
+      145 transitions (= stored+matched)
+        0 atomic steps
+hash conflicts:         0 (resolved)
+
+Stats on memory usage (in Megabytes):
+    0.005	equivalent memory usage for states (stored*(State-vector + overhead))
+    0.284	actual memory usage for states
+  128.000	memory used for hash table (-w24)
+    0.534	memory used for DFS stack (-m10000)
+  128.730	total actual memory usage
+
+
+unreached in proctype P0
+	peterson.pml:32, state 17, "-end-"
+	(1 of 17 states)
+unreached in proctype P1
+	peterson.pml:51, state 17, "-end-"
+	(1 of 17 states)
+unreached in claim p_mutex
+	_spin_nvr.tmp:8, state 10, "-end-"
+	(1 of 10 states)
+
+pan: elapsed time 0 seconds
+
+========================================
+===== p0_flag =====
+========================================
+pan: ltl formula p0_flag
+
+(Spin Version 6.5.2 -- 6 December 2019)
+	+ Partial Order Reduction
+
+Full statespace search for:
+	never claim         	+ (p0_flag)
+	assertion violations	+ (if within scope of claim)
+	acceptance   cycles 	+ (fairness enabled)
+	invalid end states	- (disabled by never claim)
+
+State-vector 36 byte, depth reached 93, errors: 0
+       82 states, stored
+       63 states, matched
+      145 transitions (= stored+matched)
+        0 atomic steps
+hash conflicts:         0 (resolved)
+
+Stats on memory usage (in Megabytes):
+    0.005	equivalent memory usage for states (stored*(State-vector + overhead))
+    0.284	actual memory usage for states
+  128.000	memory used for hash table (-w24)
+    0.534	memory used for DFS stack (-m10000)
+  128.730	total actual memory usage
+
+
+unreached in proctype P0
+	peterson.pml:32, state 17, "-end-"
+	(1 of 17 states)
+unreached in proctype P1
+	peterson.pml:51, state 17, "-end-"
+	(1 of 17 states)
+unreached in claim p0_flag
+	_spin_nvr.tmp:17, state 10, "-end-"
+	(1 of 10 states)
+
+pan: elapsed time 0 seconds
+
+========================================
+===== p1_flag =====
+========================================
+pan: ltl formula p1_flag
+
+(Spin Version 6.5.2 -- 6 December 2019)
+	+ Partial Order Reduction
+
+Full statespace search for:
+	never claim         	+ (p1_flag)
+	assertion violations	+ (if within scope of claim)
+	acceptance   cycles 	+ (fairness enabled)
+	invalid end states	- (disabled by never claim)
+
+State-vector 36 byte, depth reached 93, errors: 0
+       82 states, stored
+       63 states, matched
+      145 transitions (= stored+matched)
+        0 atomic steps
+hash conflicts:         0 (resolved)
+
+Stats on memory usage (in Megabytes):
+    0.005	equivalent memory usage for states (stored*(State-vector + overhead))
+    0.284	actual memory usage for states
+  128.000	memory used for hash table (-w24)
+    0.534	memory used for DFS stack (-m10000)
+  128.730	total actual memory usage
+
+
+unreached in proctype P0
+	peterson.pml:32, state 17, "-end-"
+	(1 of 17 states)
+unreached in proctype P1
+	peterson.pml:51, state 17, "-end-"
+	(1 of 17 states)
+unreached in claim p1_flag
+	_spin_nvr.tmp:26, state 10, "-end-"
+	(1 of 10 states)
+
+pan: elapsed time 0 seconds
+
+========================================
+===== p0_response =====
+========================================
+pan: ltl formula p0_response
+
+(Spin Version 6.5.2 -- 6 December 2019)
+	+ Partial Order Reduction
+
+Full statespace search for:
+	never claim         	+ (p0_response)
+	assertion violations	+ (if within scope of claim)
+	acceptance   cycles 	+ (fairness enabled)
+	invalid end states	- (disabled by never claim)
+
+State-vector 36 byte, depth reached 133, errors: 0
+      158 states, stored (409 visited)
+      467 states, matched
+      876 transitions (= visited+matched)
+        0 atomic steps
+hash conflicts:         0 (resolved)
+
+Stats on memory usage (in Megabytes):
+    0.010	equivalent memory usage for states (stored*(State-vector + overhead))
+    0.284	actual memory usage for states
+  128.000	memory used for hash table (-w24)
+    0.534	memory used for DFS stack (-m10000)
+  128.730	total actual memory usage
+
+
+unreached in proctype P0
+	peterson.pml:32, state 17, "-end-"
+	(1 of 17 states)
+unreached in proctype P1
+	peterson.pml:51, state 17, "-end-"
+	(1 of 17 states)
+unreached in claim p0_response
+	_spin_nvr.tmp:37, state 13, "-end-"
+	(1 of 13 states)
+
+pan: elapsed time 0 seconds
+
+========================================
+===== p1_response =====
+========================================
+pan: ltl formula p1_response
+
+(Spin Version 6.5.2 -- 6 December 2019)
+	+ Partial Order Reduction
+
+Full statespace search for:
+	never claim         	+ (p1_response)
+	assertion violations	+ (if within scope of claim)
+	acceptance   cycles 	+ (fairness enabled)
+	invalid end states	- (disabled by never claim)
+
+State-vector 36 byte, depth reached 97, errors: 0
+      158 states, stored (405 visited)
+      466 states, matched
+      871 transitions (= visited+matched)
+        0 atomic steps
+hash conflicts:         0 (resolved)
+
+Stats on memory usage (in Megabytes):
+    0.010	equivalent memory usage for states (stored*(State-vector + overhead))
+    0.284	actual memory usage for states
+  128.000	memory used for hash table (-w24)
+    0.534	memory used for DFS stack (-m10000)
+  128.730	total actual memory usage
+
+
+unreached in proctype P0
+	peterson.pml:32, state 17, "-end-"
+	(1 of 17 states)
+unreached in proctype P1
+	peterson.pml:51, state 17, "-end-"
+	(1 of 17 states)
+unreached in claim p1_response
+	_spin_nvr.tmp:48, state 13, "-end-"
+	(1 of 13 states)
+
+pan: elapsed time 0 seconds
