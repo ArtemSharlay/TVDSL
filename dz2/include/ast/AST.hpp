@@ -1,10 +1,14 @@
 #pragma once
 #include <ostream>
+#include "json/json.hpp"
+#include <fstream>
+
 
 struct Node
 {
     virtual ~Node() = default;
     virtual void print(std::ostream& out, int indent = 0) const = 0;
+    virtual nlohmann::ordered_json toJson() const = 0;
 };
 
 struct Declaration : public Node

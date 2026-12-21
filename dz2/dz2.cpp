@@ -39,8 +39,9 @@ int main()
       
        auto tmp = par.parseModule();
         if (tmp != nullptr) {
-
-            tmp->print(std::cout, 0);
+           std::ofstream file("D:/tldr/TVDSL/dz2/programm.json");
+            file << tmp->toJson().dump(4);
+           // tmp->print(std::cout, 0);
         }
     } catch (const std::exception& e) {
         std::cerr << e.what() << '\n';

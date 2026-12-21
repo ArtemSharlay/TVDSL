@@ -17,6 +17,11 @@ struct NumberExpr : public Expression
         printIndent(out, indent);
         out << "Number: " << value << '\n';
     }
+
+    nlohmann::ordered_json toJson() const override
+    {
+        return { { "node", "NumberExpr" }, { "number", value } };
+    }
 };
 
 struct BoolLiteralExpr : public Expression
@@ -26,6 +31,11 @@ struct BoolLiteralExpr : public Expression
     {
         printIndent(out, indent);
         out << "BoolLiteral: " << value << '\n';
+    }
+
+    nlohmann::ordered_json toJson() const override
+    {
+        return { { "node", "BoolLiteralExpr" }, { "value", value } };
     }
 };
 
@@ -41,6 +51,11 @@ struct VariableExpr : public Expression
     {
         printIndent(out, indent);
         out << "Variable: " << name << '\n';
+    }
+
+    nlohmann::ordered_json toJson() const override
+    {
+        return { { "node", "VariableExpr" }, { "name", name } };
     }
 };
 
@@ -78,6 +93,14 @@ struct BinaryExpr : public Expression
         left->print(out, indent + 1);
         right->print(out, indent + 1);
     }
+
+    nlohmann::ordered_json toJson() const override
+    {
+        return { { "node", "BinaryExpr" },
+                 { "operator", op },
+                 { "left", left->toJson() },
+                 { "right", right->toJson() } };
+    }
 };
 
 enum class UnaryOp
@@ -105,6 +128,13 @@ struct UnaryExpr : public Expression
 
         operand->print(out, indent + 1);
     }
+
+    nlohmann::ordered_json toJson() const override
+    {
+        return { { "node", "UnaryExpr" },
+                 { "operator", "neg" },
+                 { "operand", operand->toJson() } };
+    }
 };
 
 struct FunctionCallExpr : public Expression
@@ -119,6 +149,21 @@ struct FunctionCallExpr : public Expression
 
         for (const auto& arg : args)
             arg->print(out, indent + 1);
+    }
+
+         nlohmann::ordered_json toJson() const override
+    {
+        nlohmann::ordered_json j;
+
+        j["node"] = "FunctionCallExpr";
+        j["name"] = name;
+
+        j["args"] = nlohmann::ordered_json::array();
+        for (const auto& param : args) {
+            j["args"].push_back(param->toJson());
+        }
+
+        return j;
     }
 };
 
@@ -139,5 +184,12 @@ struct ArrayAccessExpr : public Expression
         out << "ArrayAccess: " << name << '\n';
 
         index->print(out, indent + 1);
+    }
+
+       nlohmann::ordered_json toJson() const override
+    {
+        return { { "node", "ArrayAccessExpr" },
+                 { "name", name },
+                 { "index", index->toJson() } };
     }
 };

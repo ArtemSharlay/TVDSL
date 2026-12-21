@@ -1,5 +1,10 @@
-  sum()
-        returns result: int
-        {
-            result = 2 + 1;
-        }
+inc(n: int) returns r: int
+{
+    r = n + 1;
+}
+test(arr: int[], k: int)
+returns res: int
+{
+    x = k + 1;
+
+}

@@ -56,7 +56,7 @@
 
 22. primary      = INT
                 | functionCall
-		| IDENT
+		        | IDENT
                 | IDENT [ "[" expr "]" ]
                 | "(" expr ")" ;
 

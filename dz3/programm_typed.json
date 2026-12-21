@@ -3,16 +3,25 @@
     "declarations": [
         {
             "node": "FunctionDecl",
-            "name": "sum",
-            "parameters": [],
+            "name": "inc",
+            "parameters": [
+                {
+                    "node": "VariableDecl",
+                    "name": "n",
+                    "varType": "int",
+                    "inferred": false,
+                    "row": 1,
+                    "col": 5
+                }
+            ],
             "returns": [
                 {
                     "node": "VariableDecl",
-                    "name": "result",
+                    "name": "r",
                     "varType": "int",
                     "inferred": false,
-                    "row": 2,
-                    "col": 17
+                    "row": 1,
+                    "col": 21
                 }
             ],
             "locals": [],
@@ -23,37 +32,117 @@
                 "body": [
                     {
                         "node": "AssignmentStmt",
-                        "target": "result",
+                        "target": "r",
                         "value": {
                             "node": "BinaryExpr",
                             "operator": "+",
                             "inferredType": "int",
                             "left": {
-                                "node": "NumberExpr",
-                                "number": 2,
+                                "node": "VariableExpr",
+                                "name": "n",
                                 "inferredType": "int",
-                                "row": 4,
-                                "col": 22
+                                "row": 3,
+                                "col": 9
                             },
                             "right": {
                                 "node": "NumberExpr",
                                 "number": 1,
                                 "inferredType": "int",
-                                "row": 4,
-                                "col": 26
+                                "row": 3,
+                                "col": 13
                             },
-                            "row": 4,
-                            "col": 24
+                            "row": 3,
+                            "col": 11
                         },
-                        "row": 4,
-                        "col": 13
+                        "row": 3,
+                        "col": 5
                     }
                 ],
-                "row": 3,
-                "col": 9
+                "row": 2,
+                "col": 1
             },
             "row": 1,
-            "col": 3
+            "col": 1
+        },
+        {
+            "node": "FunctionDecl",
+            "name": "test",
+            "parameters": [
+                {
+                    "node": "VariableDecl",
+                    "name": "arr",
+                    "varType": "int[]",
+                    "inferred": false,
+                    "row": 5,
+                    "col": 6
+                },
+                {
+                    "node": "VariableDecl",
+                    "name": "k",
+                    "varType": "int",
+                    "inferred": false,
+                    "row": 5,
+                    "col": 18
+                }
+            ],
+            "returns": [
+                {
+                    "node": "VariableDecl",
+                    "name": "res",
+                    "varType": "int",
+                    "inferred": false,
+                    "row": 6,
+                    "col": 9
+                }
+            ],
+            "locals": [
+                {
+                    "node": "VariableDecl",
+                    "name": "x",
+                    "varType": "int",
+                    "inferred": true,
+                    "row": 8,
+                    "col": 5
+                }
+            ],
+            "requires": null,
+            "ensures": null,
+            "body": {
+                "node": "BlockStmt",
+                "body": [
+                    {
+                        "node": "AssignmentStmt",
+                        "target": "x",
+                        "value": {
+                            "node": "BinaryExpr",
+                            "operator": "+",
+                            "inferredType": "int",
+                            "left": {
+                                "node": "VariableExpr",
+                                "name": "k",
+                                "inferredType": "int",
+                                "row": 8,
+                                "col": 9
+                            },
+                            "right": {
+                                "node": "NumberExpr",
+                                "number": 1,
+                                "inferredType": "int",
+                                "row": 8,
+                                "col": 13
+                            },
+                            "row": 8,
+                            "col": 11
+                        },
+                        "row": 8,
+                        "col": 5
+                    }
+                ],
+                "row": 7,
+                "col": 1
+            },
+            "row": 5,
+            "col": 1
         }
     ],
     "row": 1,

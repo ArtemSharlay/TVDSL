@@ -634,6 +634,7 @@ ControlFlowGraph::interferenceGraph() const
 
     return g;
 }
+
 std::map<std::string, int> ControlFlowGraph::colorTemporaries() const
 {
     auto g = interferenceGraph();

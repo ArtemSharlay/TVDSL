@@ -18,6 +18,11 @@ struct BoolPredicate : public Predicate
         printIndent(out, indent);
         out << "BoolPredicate: " << (value ? "true" : "false") << '\n';
     }
+
+    nlohmann::ordered_json toJson() const override
+    {
+        return { { "node", "BoolPredicate" }, { "value", value } };
+    }
 };
 
 enum class CompareOp
@@ -76,6 +81,14 @@ struct ComparisonPredicate : public Predicate
         if (right)
             right->print(out, indent + 1);
     }
+
+    nlohmann::ordered_json toJson() const override
+    {
+        return { { "node", "ComparisonPredicate" },
+                 { "operator", compareOpToString(op) },
+                 { "left", left->toJson() },
+                 { "right", right->toJson() } };
+    }
 };
 
 enum class LogicalOp
@@ -121,6 +134,14 @@ struct LogicalPredicate : public Predicate
         if (right)
             right->print(out, indent + 1);
     }
+
+    nlohmann::ordered_json toJson() const override
+    {
+        return { { "node", "LogicalPredicate" },
+                 { "operator", logicalOpToString(op) },
+                 { "left", left->toJson() },
+                 { "right", right->toJson() } };
+    }
 };
 
 struct ImplicationPredicate : public Predicate
@@ -145,6 +166,13 @@ struct ImplicationPredicate : public Predicate
         if (right)
             right->print(out, indent + 1);
     }
+
+    nlohmann::ordered_json toJson() const override
+    {
+        return { { "node", "ImplicationPredicate" },
+                 { "left", left->toJson() },
+                 { "right", right->toJson() } };
+    }
 };
 
 struct NotPredicate : public Predicate
@@ -157,6 +185,11 @@ struct NotPredicate : public Predicate
 
         if (operand)
             operand->print(out, indent + 1);
+    }
+
+    nlohmann::ordered_json toJson() const override
+    {
+        return { { "node", "NotPredicate" }, { "operand", operand->toJson() } };
     }
 };
 
@@ -193,6 +226,15 @@ struct QuantifierPredicate : public Predicate
             body->print(out, indent + 2);
         }
     }
+
+     nlohmann::ordered_json toJson() const override
+    {
+        return { { "node", "QuantifierPredicate" },
+                 { "quantifier",
+                   type == QuantifierType::Forall ? "forall" : "exists" },
+                 { "variable", variable ? variable->toJson() : nullptr },
+                 { "body", body ? body->toJson() : nullptr } };
+    }
 };
 
 struct FormulaCallPredicate : public Predicate
@@ -219,5 +261,18 @@ struct FormulaCallPredicate : public Predicate
             if (arg)
                 arg->print(out, indent + 2);
         }
+    }
+
+    nlohmann::ordered_json toJson() const override
+    {
+        nlohmann::ordered_json arguments = nlohmann::ordered_json::array();
+
+        for (const auto& arg : args) {
+            arguments.push_back(arg ? arg->toJson() : nullptr);
+        }
+
+        return { { "node", "FormulaCallPredicate" },
+                 { "name", name },
+                 { "arguments", arguments } };
     }
 };

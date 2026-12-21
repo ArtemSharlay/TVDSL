@@ -24,7 +24,7 @@ int main()
     DFA dfa = determinize(nfa, nfa.accept);
 
     DFA dfamin = minimizeHopcroft(dfa);
-
+    std::cout <<"states amount nfa=" << nfa.states <<" dfa="<< dfa.states <<" dfamin=" << dfamin.states << '\n';
     exportDFAtoJSON(dfamin, "dfa.json");
 
     return 0;

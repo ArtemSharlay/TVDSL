@@ -5,6 +5,11 @@
 #include <vector>
 #include "Expression.hpp"
 
+
+using json = nlohmann::ordered_json;
+
+
+
 struct AssignmentStmt : public Statement
 {
     std::string target;
@@ -17,6 +22,13 @@ struct AssignmentStmt : public Statement
 
         if (value)
             value->print(out, indent + 1);
+    }
+
+       json toJson() const override
+    {
+        return { { "node", "AssignmentStmt" },
+                 { "target", target },
+                 { "value", value ? value->toJson() : nullptr } };
     }
 };
 
@@ -43,6 +55,14 @@ struct ArrayAssignmentStmt : public Statement
         if (value)
             value->print(out, indent + 2);
     }
+
+      json toJson() const override
+    {
+        return { { "node", "ArrayAssignmentStmt" },
+                 { "arrayName", arrayName },
+                 { "index", index ? index->toJson() : nullptr },
+                 { "value", value ? value->toJson() : nullptr } };
+    }
 };
 
 struct TupleAssignmentStmt : public Statement
@@ -68,6 +88,13 @@ struct TupleAssignmentStmt : public Statement
 
         if (call)
             call->print(out, indent + 2);
+    }
+
+       json toJson() const override
+    {
+        return { { "node", "TupleAssignmentStmt" },
+                 { "targets", targets },
+                 { "call", call ? call->toJson() : nullptr } };
     }
 };
 
@@ -101,6 +128,15 @@ struct IfStmt : public Statement
             elseBranch->print(out, indent + 2);
         }
     }
+
+    json toJson() const override
+    {
+        return { { "node", "IfStmt" },
+                 { "condition", condition ? condition->toJson() : nullptr },
+                 { "thenBranch", thenBranch ? thenBranch->toJson() : nullptr },
+                 { "elseBranch", elseBranch ? elseBranch->toJson() : nullptr } };
+    }
+
 };
 
 struct WhileStmt : public Statement
@@ -133,6 +169,14 @@ struct WhileStmt : public Statement
         if (body)
             body->print(out, indent + 2);
     }
+
+       json toJson() const override
+    {
+        return { { "node", "WhileStmt" },
+                 { "condition", condition ? condition->toJson() : nullptr },
+                 { "invariant", invariant ? invariant->toJson() : nullptr },
+                 { "body", body ? body->toJson() : nullptr } };
+    }
 };
 
 struct BlockStmt : public Statement
@@ -148,6 +192,17 @@ struct BlockStmt : public Statement
             if (stmt)
                 stmt->print(out, indent + 1);
         }
+    }
+
+    json toJson() const override
+    {
+        json statements = json::array();
+
+        for (const auto& stmt : body) {
+            statements.push_back(stmt ? stmt->toJson() : nullptr);
+        }
+
+        return { { "node", "BlockStmt" }, { "body", statements } };
     }
 };
 
@@ -168,6 +223,12 @@ struct AssertStmt : public Statement
         if (predicate)
             predicate->print(out, indent + 1);
     }
+
+       json toJson() const override
+    {
+        return { { "node", "AssertStmt" },
+                 { "predicate", predicate ? predicate->toJson() : nullptr } };
+    }
 };
 
 struct AssumeStmt : public Statement
@@ -185,5 +246,11 @@ struct AssumeStmt : public Statement
 
         if (predicate)
             predicate->print(out, indent + 1);
+    }
+
+     json toJson() const override
+    {
+        return { { "node", "AssumeStmt" },
+                 { "predicate", predicate ? predicate->toJson() : nullptr } };
     }
 };

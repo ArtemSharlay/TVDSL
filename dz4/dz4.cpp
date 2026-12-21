@@ -67,7 +67,7 @@ int countColors(const IRProgram& program)
 int main(int argc, char** argv)
 {
     try {
-        std::string input = CONFIG_PATH  "/programm.txt";
+        std::string input = CONFIG_PATH  "/programm.funny";
         std::string prefix = CONFIG_PATH "/output";
         DFA dfa;
         if (!loadDFA(dfa, CONFIG_PATH "/resources/lexer.dfa")) {

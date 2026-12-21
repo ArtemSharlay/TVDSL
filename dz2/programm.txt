@@ -3,34 +3,39 @@ isNonNegative(x: int) =>
     x >= 0
 
 
-allNonNegative(a: int[], n: int) =>
-    forall(i: int | (i >= 0 and i < n) -> a[i] >= 0)
+allNonNegative(ab: int[], n: int) =>
+    forall(i: int | (i >= 0 and i < n) -> ab[i] >= 0)
 
 
 increment(x: int)
     requires x >= 0
-    returns result: int
-    ensures result == x + 1
+    returns result1: int
+    ensures result1 == x + 1
 {
-    result = x + 1;
-    A[result] = 1;
+    //test: int = 2;
+    result1 = 1;
 }
 
 
-sumArray(a: int[], n: int)
+testFunc(a: int[],test: int[], n: int)
     requires n >= 0
     returns result: int
     ensures result >= 0
-    uses i: int
+    uses ic: int
 {
+    
     result = 0;
-    i = 0;
-
-    while (i < n)
+    if (isNonNegative(result)){
+       //return;
+    }
+    ic = 0;
+    tester = ic;
+    row = 1 + 3;
+    while (true)
         invariant result >= 0
     {
-        result = result + a[i];
-        i = i + 1;
+        result = result + a[ic];
+        ic = ic + 1;
     }
 }
 
@@ -38,6 +43,9 @@ sumArray(a: int[], n: int)
 max(a: int, b: int)
     returns result: int
 {
+    //i = 0;
+    //a[i]=2;
+
     if (a > b) {
         result = a;
     }
@@ -46,18 +54,10 @@ max(a: int, b: int)
     }
 }
 
-
-calculate(x: int, y: int)
-    returns sum: int, difference: int
-{
-    sum, difference = calculateValues(x, y);
-}
-
-
 checkArray(a: int[])
     returns n: int
 {
     n = length(a);
     assert n >= 0;
     assume n == length(a);
-}
+} 

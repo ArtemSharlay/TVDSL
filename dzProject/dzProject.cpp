@@ -194,6 +194,10 @@ int main(int argc, char** argv)
         Parser parser(source, dfa);
         auto module = parser.parseModule();
         if (!module || !parser.errors.empty()) {
+            if (parser.errors.empty()) {
+                std::cerr << "Parser error: parseModule() returned nullptr "
+                             "without diagnostics\n";
+            }
             for (const auto& error : parser.errors)
                 std::cerr << "syntax error: " << error.what() << '\n';
             return 1;
@@ -201,6 +205,7 @@ int main(int argc, char** argv)
 
         SemanticAnalyzer semantic(*module);
         if (!semantic.analyze()) {
+            std::cerr << "Semantic analysis failed:\n";
             semantic.printErrors(std::cerr);
             return 1;
         }

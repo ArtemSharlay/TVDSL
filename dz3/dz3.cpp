@@ -32,7 +32,7 @@ int main()
 
     try {
         std::string source =
-            readFile(CONFIG_PATH "/resources/programm.txt");
+            readFile(CONFIG_PATH "/programm.txt");
         Parser par(source, dfa);
 
         auto tmp = par.parseModule();
@@ -41,11 +41,13 @@ int main()
 
             if (!analyzer.analyze()) {
                 analyzer.printErrors(std::cerr);
-                return 1;
+                //return 1;
+            }
+            else {
+                std::cout << "Semantic errors not found\n";
             }
 
-            std::ofstream output(
-                "D:/tldr/TVDSL/dz3/resources/programm_typed.json");
+            std::ofstream output(CONFIG_PATH "/programm_typed.json");
 
             if (!output) {
                 std::cerr << "Cannot open program.typed.json\n";
@@ -58,6 +60,6 @@ int main()
         std::cerr << e.what() << '\n';
     }
 
-    std::cout << "Semantic errors not found\n";
+
     return 0;
 }
