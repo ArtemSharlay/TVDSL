@@ -83,10 +83,11 @@ static void usage()
     std::cerr << "Usage:\n"
               << "  funnyc compile <input.funny> [-o output-dir]"
                  " [--class ClassName] [--runtime runtime.jar]"
-                 " [--jasmin jasmin.jar]\n"
+                 " [--jasmin jasmin.jar] [--runtime-asserts]\n"
               << "  funnyc run <input.funny> <function> [args...]"
                  " [-o output-dir] [--class ClassName]"
-                 " [--runtime runtime.jar] [--jasmin jasmin.jar]\n";
+                 " [--runtime runtime.jar] [--jasmin jasmin.jar] "
+                 "[--runtime-asserts]\n";
 }
 
 int main(int argc, char** argv)
@@ -117,6 +118,7 @@ int main(int argc, char** argv)
         std::string runtimeJar;
         std::string jasminJar;
         std::string entryFunction;
+        bool runtimeAsserts = false;
         std::vector<std::string> runArguments;
 
         if (mode == "run") {
@@ -130,7 +132,10 @@ int main(int argc, char** argv)
         for (int i = argIndex; i < argc; ++i) {
             const std::string arg = argv[i];
 
-            if (arg == "-o" && i + 1 < argc) {
+            if (arg == "--runtime-asserts") {
+                runtimeAsserts = true;
+            }
+            else if (arg == "-o" && i + 1 < argc) {
                 outputDir = argv[++i];
             }
             else if (arg == "--class" && i + 1 < argc) {
@@ -234,8 +239,8 @@ int main(int argc, char** argv)
         writeFile(outputDir / (className + ".cfg.dot"), ir.cfg.toDot());
 
         JasminGenerator generator;
-        const std::string jasminSource =
-            generator.generate(*module, className, entryFunction);
+        const std::string jasminSource = generator.generate(
+            *module, className, entryFunction, runtimeAsserts);
         const fs::path jasminFile = outputDir / (className + ".j");
         writeFile(jasminFile, jasminSource);
 

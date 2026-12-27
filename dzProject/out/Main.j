@@ -9,36 +9,52 @@
   return
 .end method
 
-.method public static main(I)I
+.method public static test_assert()I
   .limit stack 128
   .limit locals 256
-  iload 0
   ldc 1
-  if_icmple if_yes_1
-  goto if_no_2
-if_yes_1:
-  ldc 1
-  istore 1
-  goto if_end_3
-if_no_2:
+  ldc 2
+  if_icmpeq contract_ok_1
+  goto contract_fail_2
+contract_fail_2:
+  new java/lang/IllegalStateException
+  dup
+  ldc "assertion failed"
+  invokespecial java/lang/IllegalStateException/<init>(Ljava/lang/String;)V
+  athrow
+contract_ok_1:
+  ldc 7
+  istore 0
   iload 0
-  iload 0
+  ireturn
+.end method
+
+.method public static test_assume()I
+  .limit stack 128
+  .limit locals 256
   ldc 1
-  isub
-  invokestatic Main/main(I)I
-  imul
-  istore 1
-if_end_3:
-  iload 1
+  ldc 1
+  if_icmpeq contract_ok_1
+  goto contract_fail_2
+contract_fail_2:
+  new java/lang/IllegalStateException
+  dup
+  ldc "assumption failed"
+  invokespecial java/lang/IllegalStateException/<init>(Ljava/lang/String;)V
+  athrow
+contract_ok_1:
+  ldc 9
+  istore 0
+  iload 0
   ireturn
 .end method
 
 .method public static main([Ljava/lang/String;)V
   .limit stack 16
-  .limit locals 7
+  .limit locals 6
   aload_0
   arraylength
-  ldc 1
+  ldc 0
   if_icmpeq run_args_ok
   new java/lang/IllegalArgumentException
   dup
@@ -46,13 +62,7 @@ if_end_3:
   invokespecial java/lang/IllegalArgumentException/<init>(Ljava/lang/String;)V
   athrow
 run_args_ok:
-  aload_0
-  ldc 0
-  aaload
-  invokestatic java/lang/Integer/parseInt(Ljava/lang/String;)I
-  istore 1
-  iload 1
-  invokestatic Main/main(I)I
+  invokestatic Main/test_assume()I
   getstatic java/lang/System/out Ljava/io/PrintStream;
   swap
   invokevirtual java/io/PrintStream/println(I)V

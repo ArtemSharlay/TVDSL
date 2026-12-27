@@ -126,3 +126,27 @@ ctest --test-dir build --output-on-failure
 - `jasmin.jar` — инструмент генерации JVM-классов;
 - `funny-runtime.jar` — рантайм-класс `ImmutableIntArray`;
 - `programm.funny` — пример исходной программы.
+## Бонусные возможности
+
+### Runtime-проверки `assert` и `assume`
+
+По умолчанию `assert` и `assume` остаются аннотациями и не добавляют проверок в JVM-код. Для включения runtime-проверок передайте флаг `--runtime-asserts`:
+
+```cmd
+build\Debug\dzProject.exe run programm.funny check_sorted "[1,2,3]" --runtime-asserts --jasmin jasmin.jar
+```
+
+При включённом флаге компилятор генерирует проверку поддерживаемого предиката. Если он ложен, JVM выбрасывает `IllegalStateException`. Если флаг выключен, runtime-код для этих аннотаций не генерируется. Сейчас генератор runtime-проверок поддерживает логические связки, отрицание, импликацию и сравнения; кванторы и вызовы формул в JVM-подмножестве пока не поддерживаются.
+
+### Частичная translation validation для peephole-правил
+
+Скрипт `tools/translation_validation.py` формирует SMT-LIB и вызывает Z3 для проверки эквивалентности двух алгебраических преобразований, которые присутствуют в IR-оптимизаторе: `x + 0 -> x` и `x * 1 -> x`. Эквивалентность проверяется поиском контрпримера: `unsat` означает, что контрпример не найден; `sat` для намеренно испорченного правила демонстрирует контрпример.
+
+```cmd
+python tools/translation_validation.py --rule add-zero
+python tools/translation_validation.py --rule mul-one
+python tools/translation_validation.py --rule add-zero --mutant
+python tools/translation_validation.py --rule mul-one --mutant
+```
+
+Нужен установленный Z3 CLI (`z3` должен находиться в `PATH`, либо укажите `--z3`). Это демонстрационная проверка выбранных правил, а не автоматическая проверка произвольных IR-блоков.

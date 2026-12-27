@@ -1,15 +1,15 @@
+#include "jvm/JasminGenerator.hpp"
 #include "ast/AST.hpp"
 #include "ast/Expression.hpp"
 #include "ast/Predicate.hpp"
 #include "ast/Statement.hpp"
-#include "jvm/JasminGenerator.hpp"
 
+#include <algorithm>
 #include <map>
 #include <set>
 #include <sstream>
 #include <stdexcept>
 #include <unordered_map>
-#include <algorithm>
 
 namespace
 {
@@ -38,10 +38,12 @@ class MethodEmitter
 public:
     MethodEmitter(const FunctionDecl& fn,
                   const std::unordered_map<std::string, Signature>& signatures,
-                  const std::string& owner)
+                  const std::string& owner,
+                  bool runtimeAsserts)
         : fn_(fn)
         , signatures_(signatures)
         , owner_(owner)
+        , runtimeAsserts_(runtimeAsserts)
     {
         for (const auto& p : fn_.parameters)
             addLocal(p->name, p->type);
@@ -91,6 +93,7 @@ private:
     std::unordered_map<std::string, Type> types_;
     int nextLocal_ = 0;
     int labelId_ = 0;
+    bool runtimeAsserts_ = false;
 
     void addLocal(const std::string& name, Type type)
     {
@@ -277,6 +280,23 @@ private:
                                  "calls are not in mandatory subset");
     }
 
+    void emitRuntimeCheck(const Predicate* predicate,
+                          const std::string& message,
+                          std::ostream& out)
+    {
+        const std::string success = label("contract_ok");
+        const std::string failure = label("contract_fail");
+        branch(predicate, success, failure, out);
+        out << failure << ":\n"
+            << "  new java/lang/IllegalStateException\n"
+            << "  dup\n"
+            << "  ldc \"" << message << "\"\n"
+            << "  invokespecial "
+               "java/lang/IllegalStateException/<init>(Ljava/lang/String;)V\n"
+            << "  athrow\n"
+            << success << ":\n";
+    }
+
     void statement(const Statement* s, std::ostream& out)
     {
         if (!s)
@@ -343,9 +363,16 @@ private:
             out << "  goto " << head << "\n" << end << ":\n";
             return;
         }
-        if (dynamic_cast<const AssertStmt*>(s)
-            || dynamic_cast<const AssumeStmt*>(s))
+        if (auto* a = dynamic_cast<const AssertStmt*>(s)) {
+            if (runtimeAsserts_)
+                emitRuntimeCheck(a->predicate.get(), "assertion failed", out);
             return;
+        }
+        if (auto* a = dynamic_cast<const AssumeStmt*>(s)) {
+            if (runtimeAsserts_)
+                emitRuntimeCheck(a->predicate.get(), "assumption failed", out);
+            return;
+        }
         throw std::runtime_error("Jasmin: unsupported statement node");
     }
 
@@ -386,7 +413,8 @@ std::string signatureOf(const FunctionDecl& fn)
 }
 std::string JasminGenerator::generate(const Module& module,
                                       const std::string& className,
-                                      const std::string& entryFunction) const
+                                      const std::string& entryFunction,
+                                      bool runtimeAsserts) const
 {
     std::unordered_map<std::string, Signature> signatures;
     const FunctionDecl* entry = nullptr;
@@ -434,11 +462,10 @@ std::string JasminGenerator::generate(const Module& module,
 
     for (const auto& d : module.declarations) {
         if (auto* fn = dynamic_cast<const FunctionDecl*>(d.get())) {
-            MethodEmitter emitter(*fn, signatures, className);
+            MethodEmitter emitter(*fn, signatures, className, runtimeAsserts);
             out << emitter.emit();
         }
     }
-
 
     if (entry) {
         const std::size_t paramCount = entry->parameters.size();
@@ -472,7 +499,6 @@ std::string JasminGenerator::generate(const Module& module,
             const int paramSlot = 1 + static_cast<int>(i);
 
             if (parameter->type == Type::Int) {
-                // int: Integer.parseInt(args[i])
                 out << "  aload_0\n"
                     << "  ldc " << i << "\n"
                     << "  aaload\n"
@@ -489,7 +515,6 @@ std::string JasminGenerator::generate(const Module& module,
                 const std::string done = prefix + "_done";
                 const std::string invalid = prefix + "_invalid";
 
-
                 out << "  aload_0\n"
                     << "  ldc " << i << "\n"
                     << "  aaload\n"
@@ -499,7 +524,6 @@ std::string JasminGenerator::generate(const Module& module,
                     << "  invokevirtual java/lang/String/length()I\n"
                     << "  iconst_2\n"
                     << "  if_icmplt " << invalid << "\n";
-
 
                 out << "  aload " << stringSlot << "\n"
                     << "  iconst_0\n"
@@ -528,7 +552,6 @@ std::string JasminGenerator::generate(const Module& module,
                        "Ljava/lang/String;\n"
                     << "  astore " << interiorSlot << "\n";
 
-
                 out << "  aload " << interiorSlot << "\n"
                     << "  invokevirtual java/lang/String/isEmpty()Z\n"
                     << "  ifne " << empty << "\n";
@@ -539,16 +562,13 @@ std::string JasminGenerator::generate(const Module& module,
                        "(Ljava/lang/String;)[Ljava/lang/String;\n"
                     << "  astore " << partsSlot << "\n";
 
-
                 out << "  aload " << partsSlot << "\n"
                     << "  arraylength\n"
                     << "  newarray int\n"
                     << "  astore " << rawArraySlot << "\n";
 
-
                 out << "  iconst_0\n"
                     << "  istore " << indexSlot << "\n";
-
 
                 out << loop << ":\n"
                     << "  iload " << indexSlot << "\n"
@@ -570,7 +590,6 @@ std::string JasminGenerator::generate(const Module& module,
                     << "  iinc " << indexSlot << " 1\n"
                     << "  goto " << loop << "\n";
 
-         
                 out << end << ":\n"
                     << "  aload " << rawArraySlot << "\n"
                     << "  invokestatic ImmutableIntArray/of([I)"
@@ -578,7 +597,6 @@ std::string JasminGenerator::generate(const Module& module,
                     << "  astore " << paramSlot << "\n"
                     << "  goto " << done << "\n";
 
-            
                 out << empty << ":\n"
                     << "  iconst_0\n"
                     << "  newarray int\n"
@@ -587,7 +605,6 @@ std::string JasminGenerator::generate(const Module& module,
                     << "  astore " << paramSlot << "\n"
                     << "  goto " << done << "\n";
 
-     
                 out << invalid << ":\n"
                     << "  new java/lang/IllegalArgumentException\n"
                     << "  dup\n"
